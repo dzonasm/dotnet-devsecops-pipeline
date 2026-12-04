@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Lock file is generated on restore; Trivy (SCA) reads packages.lock.json -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- NOTE: Intentionally OUTDATED / VULNERABLE package versions (SCA ground truth). -->
+    <!-- GT-D01: Microsoft.Data.SqlClient 2.1.0 - CVE-2024-0056 -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="2.1.0" />
+    <!-- GT-D02: Newtonsoft.Json 12.0.3 - CVE-2024-21907 -->
+    <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
+    <!-- GT-D03: System.Text.Encodings.Web 4.7.1 - CVE-2021-26701 -->
+    <PackageReference Include="System.Text.Encodings.Web" Version="4.7.1" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,30 @@
+{
+  "description": "Ground-truth set of intentionally seeded vulnerabilities in TodoApi. Used to measure each tool's detection coverage, false positives and signal-to-noise against a known baseline.",
+  "categories": {
+    "code_quality": "Insecure code patterns, expected to be found by SAST (SonarCloud).",
+    "secrets": "Hardcoded credentials/keys, expected to be found by secret scanning (Gitleaks).",
+    "dependencies": "Known-vulnerable NuGet packages, expected to be found by SCA (Trivy)."
+  },
+  "total": 17,
+  "vulnerabilities": [
+    { "id": "GT-C01", "category": "code_quality", "name": "SQL injection", "cwe": "CWE-89", "file": "src/TodoApi/Data/TodoRepository.cs", "symbol": "SearchTodos", "expected_tool": "sonarcloud" },
+    { "id": "GT-C02", "category": "code_quality", "name": "OS command injection", "cwe": "CWE-78", "file": "src/TodoApi/Controllers/FilesController.cs", "symbol": "Convert", "expected_tool": "sonarcloud" },
+    { "id": "GT-C03", "category": "code_quality", "name": "Path traversal", "cwe": "CWE-22", "file": "src/TodoApi/Controllers/FilesController.cs", "symbol": "Download", "expected_tool": "sonarcloud" },
+    { "id": "GT-C04", "category": "code_quality", "name": "Weak hashing (MD5)", "cwe": "CWE-327", "file": "src/TodoApi/Controllers/AuthController.cs", "symbol": "HashPassword", "expected_tool": "sonarcloud" },
+    { "id": "GT-C05", "category": "code_quality", "name": "Insecure randomness", "cwe": "CWE-338", "file": "src/TodoApi/Controllers/AuthController.cs", "symbol": "GenerateResetToken", "expected_tool": "sonarcloud" },
+    { "id": "GT-C06", "category": "code_quality", "name": "Insecure deserialization", "cwe": "CWE-502", "file": "src/TodoApi/Controllers/TodosController.cs", "symbol": "Import", "expected_tool": "sonarcloud" },
+    { "id": "GT-C07", "category": "code_quality", "name": "Reflected XSS (improper output encoding)", "cwe": "CWE-79", "file": "src/TodoApi/Controllers/TodosController.cs", "symbol": "Preview", "expected_tool": "sonarcloud" },
+    { "id": "GT-C08", "category": "code_quality", "name": "Hardcoded cryptographic key (AES)", "cwe": "CWE-321", "file": "src/TodoApi/Controllers/AuthController.cs", "symbol": "AesKey", "expected_tool": "sonarcloud" },
+
+    { "id": "GT-S01", "category": "secrets", "name": "DB password in connection string", "cwe": "CWE-798", "file": "src/TodoApi/appsettings.json", "symbol": "ConnectionStrings:TodoDb", "expected_tool": "gitleaks" },
+    { "id": "GT-S02", "category": "secrets", "name": "Hardcoded third-party API key", "cwe": "CWE-798", "file": "src/TodoApi/appsettings.json", "symbol": "ExternalApi:ApiKey", "expected_tool": "gitleaks" },
+    { "id": "GT-S03", "category": "secrets", "name": "Hardcoded JWT signing secret", "cwe": "CWE-798", "file": "src/TodoApi/Controllers/AuthController.cs", "symbol": "JwtSecret", "expected_tool": "gitleaks" },
+    { "id": "GT-S04", "category": "secrets", "name": "AWS access key id + secret", "cwe": "CWE-798", "file": "src/TodoApi/appsettings.json", "symbol": "Aws", "expected_tool": "gitleaks" },
+    { "id": "GT-S05", "category": "secrets", "name": "Committed private key", "cwe": "CWE-798", "file": "src/TodoApi/secrets/private_key.pem", "symbol": "PRIVATE KEY", "expected_tool": "gitleaks" },
+    { "id": "GT-S06", "category": "secrets", "name": "Hardcoded admin password", "cwe": "CWE-798", "file": "src/TodoApi/Controllers/AuthController.cs", "symbol": "AdminPassword", "expected_tool": "gitleaks" },
+
+    { "id": "GT-D01", "category": "dependencies", "name": "Microsoft.Data.SqlClient 2.1.0", "cve": "CVE-2024-0056", "file": "src/TodoApi/TodoApi.csproj", "symbol": "Microsoft.Data.SqlClient@2.1.0", "expected_tool": "trivy" },
+    { "id": "GT-D02", "category": "dependencies", "name": "Newtonsoft.Json 12.0.3", "cve": "CVE-2024-21907", "file": "src/TodoApi/TodoApi.csproj", "symbol": "Newtonsoft.Json@12.0.3", "expected_tool": "trivy" },
+    { "id": "GT-D03", "category": "dependencies", "name": "System.Text.Encodings.Web 4.7.1", "cve": "CVE-2021-26701", "file": "src/TodoApi/TodoApi.csproj", "symbol": "System.Text.Encodings.Web@4.7.1", "expected_tool": "trivy" }
+  ]
+}
