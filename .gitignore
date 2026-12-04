@@ -1,0 +1,31 @@
+## .NET build output
+bin/
+obj/
+out/
+*.user
+*.suo
+.vs/
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+# packages.lock.json PALIEKAM (reikalingas Trivy reproducibility)
+
+## Scanner reports (regeneruoja pipeline)
+gitleaks-report.json
+trivy-report.json
+sonar-issues.json
+.sonarqube/
+.scannerwork/
+
+## OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+
+## Temp
+*.tmp
+*.log
